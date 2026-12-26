@@ -1,0 +1,20 @@
+# build output
+dist/
+
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+*.log
+
+# lock/config files
+astro.config.mjs
+package.lock
+bun.lock
+
+# editor/ide settings folders
+.idea/
+.vscode/
