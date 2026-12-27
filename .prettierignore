@@ -10,9 +10,7 @@ node_modules/
 # logs
 *.log
 
-# lock/config files
-astro.config.mjs
-package.lock
+# lock files
 bun.lock
 
 # editor/ide settings folders
