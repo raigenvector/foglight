@@ -1,0 +1,29 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { i18n } from 'astro:config/server';
+import { useTranslations } from '../i18n/utils';
+import type { ui } from '../i18n/ui';
+
+const { defaultLocale, locales } = i18n!;
+const labels: Record<string, string> = { en: 'EN', 'zh-tw': '中文' };
+const currentLocale = Astro.currentLocale ?? defaultLocale;
+
+const path =
+	currentLocale === defaultLocale
+		? Astro.url.pathname
+		: Astro.url.pathname.slice(`/${currentLocale}`.length);
+
+const t = useTranslations(currentLocale as keyof typeof ui);
+---
+
+<nav aria-label={t('nav.language')}>
+	{(locales as string[]).map((locale) => (
+		<a
+			href={getRelativeLocaleUrl(locale, path)}
+			lang={locale}
+			aria-current={locale === currentLocale ? 'true' : undefined}
+		>
+			{labels[locale]}
+		</a>
+	))}
+</nav>

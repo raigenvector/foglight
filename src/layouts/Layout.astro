@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import LanguagePicker from '../components/LanguagePicker.astro';
 const currentLocale = Astro.currentLocale;
 ---
 
@@ -14,6 +15,7 @@ const currentLocale = Astro.currentLocale;
 		<title>Astro Basics</title>
 	</head>
 	<body>
+		<LanguagePicker />
 		<slot />
 	</body>
 </html>
