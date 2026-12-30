@@ -35,8 +35,11 @@ here.
 - English is the default and primary language.
 - Traditional Chinese is supported, with translations possibly added later.
 - English URLs have no prefix; Chinese pages live under `/zh-tw/`.
-- The site has a language switcher.
+- The site has a language switcher: an `EN` / `中文` toggle that highlights the
+  current language and keeps you on the same page.
 - Menus, the bio and other fixed text are translated in v1.
+- Fixed interface text lives in one shared file (`src/i18n/ui.ts`). A missing
+  string falls back to the default language.
 - A language priority list is configurable, such as `[en, zh-tw]`. A post shows
   in the selected language if it exists there, and otherwise in the
   highest-priority language it does exist in.
@@ -79,5 +82,4 @@ here.
 - Where do an artist's details live when many images share one artist?
 - How should example content stay out of the way of real content, so template
   updates merge cleanly?
-- If a fixed text string is missing a translation, what happens?
 - How and when is location data removed from photos?
