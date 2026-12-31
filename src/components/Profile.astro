@@ -1,0 +1,17 @@
+---
+import { getEntry } from 'astro:content';
+import { i18n } from 'astro:config/server';
+
+const entry = await getEntry('profile', 'profile');
+if (!entry) {
+	throw new Error("Could not find 'profile' collection entry.");
+}
+
+const { defaultLocale } = i18n!;
+const currentLocale: string = Astro.currentLocale ?? defaultLocale;
+---
+
+<div>
+	<p>{entry.data.name}</p>
+	<p>{entry.data.bio[currentLocale as keyof typeof entry.data.bio]}</p>
+</div>
